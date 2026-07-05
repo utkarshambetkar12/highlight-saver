@@ -214,15 +214,10 @@ body {
 
 .hls-item-source {
   color: var(--hls-ink-soft);
-  text-decoration: none;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 220px;
-}
-
-.hls-item-source:hover {
-  text-decoration: underline;
+  max-width: 180px;
 }
 
 .hls-item-date {
@@ -281,4 +276,17 @@ body {
 
 .hls-summarize-btn:hover {
   background: #eef6ec;
+}
+
+.hls-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: #4a6fa5;
+  border-color: #d0ddef;
+}
+
+.hls-visit-btn:hover {
+  background: #eef2fa;
 }

@@ -61,9 +61,11 @@ function buildItem(highlight) {
   node.querySelector(".hls-item-text").textContent = highlight.text;
 
   const sourceEl = node.querySelector(".hls-item-source");
-  sourceEl.textContent = highlight.title || hostnameFromUrl(highlight.url);
-  sourceEl.href = highlight.url;
+  sourceEl.textContent = hostnameFromUrl(highlight.url);
   sourceEl.title = highlight.url;
+
+  const visitBtn = node.querySelector(".hls-visit-btn");
+  visitBtn.href = highlight.url;
 
   node.querySelector(".hls-item-date").textContent = formatDate(highlight.timestamp);
 
@@ -169,9 +171,15 @@ function toggleSettings() {
   settingsPanel.classList.toggle("hls-hidden");
 }
 
+function updateKeyUI(hasKey) {
+  saveKeyBtn.style.display = hasKey ? "none" : "";
+  clearKeyBtn.style.display = hasKey ? "" : "none";
+}
+
 function loadApiKeyIntoInput() {
   chrome.storage.local.get({ openai_api_key: "" }, (data) => {
     apiKeyInput.value = data.openai_api_key;
+    updateKeyUI(!!data.openai_api_key);
   });
 }
 
@@ -179,10 +187,12 @@ settingsBtn.addEventListener("click", toggleSettings);
 
 saveKeyBtn.addEventListener("click", () => {
   const key = apiKeyInput.value.trim();
+  if (!key) return;
   chrome.storage.local.set({ openai_api_key: key }, () => {
     keyStatusEl.style.color = "#1e7e34";
-    keyStatusEl.textContent = key ? "API key saved." : "API key cleared.";
+    keyStatusEl.textContent = "API key saved.";
     setTimeout(() => (keyStatusEl.textContent = ""), 2500);
+    updateKeyUI(true);
   });
 });
 
@@ -192,6 +202,7 @@ clearKeyBtn.addEventListener("click", () => {
     keyStatusEl.style.color = "#1e7e34";
     keyStatusEl.textContent = "API key cleared.";
     setTimeout(() => (keyStatusEl.textContent = ""), 2500);
+    updateKeyUI(false);
   });
 });
 
