@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Highlight & Save</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hls-header">
+    <div class="hls-title">
+      <span class="hls-title-dot"></span>
+      <h1>Highlights</h1>
+    </div>
+    <div class="hls-header-actions">
+      <span id="hls-count" class="hls-count">0</span>
+      <button id="hls-settings-btn" class="hls-icon-btn" title="Settings" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <section id="hls-settings-panel" class="hls-settings-panel hls-hidden">
+    <label for="hls-api-key">OpenAI API key</label>
+    <input id="hls-api-key" type="password" placeholder="sk-..." autocomplete="off" />
+    <p class="hls-settings-hint">
+      Stored only in this browser (chrome.storage.local). Needed only for the
+      Summarize button.
+    </p>
+    <div class="hls-settings-actions">
+      <button id="hls-save-key-btn" class="hls-btn hls-btn-primary">Save key</button>
+      <button id="hls-clear-key-btn" class="hls-btn">Clear</button>
+    </div>
+    <p id="hls-key-status" class="hls-key-status"></p>
+  </section>
+
+  <main id="hls-list" class="hls-list">
+    <!-- highlight items injected here -->
+  </main>
+
+  <div id="hls-empty-state" class="hls-empty-state hls-hidden">
+    <p>No highlights yet.</p>
+    <p class="hls-empty-sub">Select text on any page and click "Save Highlight?" to add one.</p>
+  </div>
+
+  <template id="hls-item-template">
+    <article class="hls-item">
+      <p class="hls-item-text"></p>
+      <div class="hls-item-summary hls-hidden">
+        <p class="hls-summary-label">Summary</p>
+        <p class="hls-summary-text"></p>
+      </div>
+      <div class="hls-item-meta">
+        <a class="hls-item-source" target="_blank" rel="noopener"></a>
+        <span class="hls-item-date"></span>
+      </div>
+      <div class="hls-item-actions">
+        <button class="hls-btn hls-summarize-btn">Summarize</button>
+        <button class="hls-btn hls-delete-btn">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="popup.js"></script>
+</body>
+</html>

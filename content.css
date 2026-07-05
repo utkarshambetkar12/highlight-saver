@@ -1,0 +1,54 @@
+/* Styles for the floating "Save Highlight" bubble injected into every page.
+   Namespaced with a unique prefix so we don't collide with host page CSS. */
+
+#hls-save-bubble {
+  position: absolute;
+  z-index: 2147483647; /* stay above virtually everything on the host page */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1f1f1f;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 120ms ease, opacity 120ms ease;
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  pointer-events: none;
+}
+
+#hls-save-bubble.hls-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+#hls-save-bubble:hover {
+  background: #333333;
+}
+
+#hls-save-bubble .hls-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd13c;
+  flex-shrink: 0;
+}
+
+#hls-save-bubble.hls-saved {
+  background: #1e7e34;
+}
+
+/* Visual highlight left on the page after saving */
+mark.hls-highlight {
+  background-color: #ffe066;
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}

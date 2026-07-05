@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Highlight & Save",
+  "version": "1.0.0",
+  "description": "Select text on any page, save it as a highlight, and review or summarize your saved highlights from the toolbar.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>", "https://api.openai.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Highlight & Save",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "128": "icons/icon128.png"
+  }
+}
